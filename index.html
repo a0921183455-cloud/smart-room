@@ -31,9 +31,34 @@ nav button[aria-selected=true]{background:var(--ink);color:var(--card)}
 .p{display:grid;grid-template-columns:1fr 90px;align-items:center;gap:2px 8px;padding:8px 0;margin:0;border-bottom:1px solid var(--line)}.p small{display:block}.p input[type=range]{grid-column:1/-1;height:28px}
 input[type=number],select{min-height:36px}details label{line-height:3}
 @media(min-width:860px){main{display:grid;grid-template-columns:1.5fr 1fr;gap:0 16px;align-items:start}h1{grid-column:1/-1}#view{grid-column:1;top:12px;margin:0}#room{height:66vh}#view small{display:block}}
+</style><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700&display=swap">
+<style>
+:root{--bg:#e8f0f3;--card:#fff;--ink:#12343b;--mute:#587178;--line:#dbe6e9;--on:#08766f;--soft:#e3f3f0;--sun:#f2a93b;--head:#12474f}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]){--bg:#0b181d;--card:#13272e;--ink:#e8f2f3;--mute:#98b0b7;--line:#27424a;--on:#52cfc4;--soft:#173a3b;--head:#163c45}}
+:root[data-theme=dark]{--bg:#0b181d;--card:#13272e;--ink:#e8f2f3;--mute:#98b0b7;--line:#27424a;--on:#52cfc4;--soft:#173a3b;--head:#163c45}
+body{font-family:"Noto Sans TC",system-ui,sans-serif;font-variant-numeric:tabular-nums}
+h1{background:var(--head);color:#fff;border-radius:18px;padding:18px 20px;font-size:1.45rem;line-height:1.4;border-bottom:5px solid var(--sun)}
+h1 span{display:block;font-size:.85rem;font-weight:400;opacity:.85;margin-top:2px}
+section{border:0;border-radius:18px;padding:16px}
+#view{padding:8px;box-shadow:0 8px 24px rgba(8,50,60,.14)}#room{border-radius:12px}
+button{border-radius:12px;background:var(--card);font-weight:500;transition:background .15s,transform .1s}
+button:hover{border-color:var(--on)}button:active{transform:scale(.96)}button:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid var(--sun);outline-offset:2px}
+#go{flex:1;min-height:46px;font-size:1.05rem}
+#st{background:var(--soft);color:var(--ink);border-radius:10px;padding:8px 12px;margin-top:8px}
+nav{background:var(--card);padding:5px;border-radius:16px;gap:5px}nav button{border:0}nav button[aria-selected=true]{background:var(--on);color:var(--card)}
+h2{font-size:1.1rem;border-left:5px solid var(--sun);padding-left:10px;line-height:1.3;margin-bottom:12px}
+.p{font-weight:700;padding:12px 0}.p small{font-weight:400}.p input[type=number]{text-align:center;font-weight:700;border-radius:10px;background:var(--soft)}
+#mine button,#ctl button{background:var(--soft);border-color:transparent}#ctl button[aria-pressed=true]{background:var(--on);color:var(--card)}
+#add button{border-style:dashed}
+.hero{border:0;background:var(--soft);border-radius:16px;padding:18px}.hero strong{font-size:1.7rem;line-height:1.4}
+.row{border:1px solid var(--line);border-radius:12px;padding:10px 12px}.row.pick{border:2px solid var(--on)}.row i{margin:6px 0}.row small{display:block}
+details{margin:12px 0}summary{cursor:pointer;color:var(--on);font-weight:700}
+input[type=checkbox]{width:20px;height:20px;accent-color:var(--on);vertical-align:middle}
+@media(max-width:859px){body{padding:10px}h1{padding:12px 16px;font-size:1.2rem}}
+@media(prefers-reduced-motion:reduce){button{transition:none}}
 </style></head><body><main>
-<h1>室內環境節能模擬器</h1>
-<section class="wide" id="view"><div id="room" role="img" aria-label="3D 房間模型"></div><div class="dev"><button id="zin" aria-label="放大">＋</button><button id="zout" aria-label="縮小">－</button><button id="home0">重置視角</button></div><div class="dev"><button id="go">開始模擬</button><button id="rand">🎲 隨機情境</button><button id="reset">回到靜止</button><label>變化時間 <select id="dur"><option value="5">5 秒</option><option value="10" selected>10 秒</option><option value="20">20 秒</option></select></label></div><div id="st" aria-live="off"></div><small>拖曳可上下左右旋轉，雙指或滑鼠滾輪可放大縮小。藍色氣流是冷氣，白色是風扇，水滴是除濕機。</small></section>
+<h1>🏡 室內環境節能模擬器 🌿<span>調整天氣，看家電怎麼用最省電又舒適</span></h1>
+<section class="wide" id="view"><div id="room" role="img" aria-label="3D 房間模型"></div><div class="dev"><button id="zin" aria-label="放大">＋</button><button id="zout" aria-label="縮小">－</button><button id="home0">重置視角</button></div><div class="dev"><button id="go">▶️ 開始模擬</button><button id="rand">🎲 隨機情境</button><button id="reset">回到靜止</button><label>變化時間 <select id="dur"><option value="5">5 秒</option><option value="10" selected>10 秒</option><option value="20">20 秒</option></select></label></div><div id="st" aria-live="off"></div><small>拖曳可上下左右旋轉，雙指或滑鼠滾輪可放大縮小。藍色氣流是冷氣，白色是風扇，水滴是除濕機。</small></section>
 <section class="wide"><h2>我的家電</h2><div id="mine"></div><p>新增家電：</p><div class="dev" id="add"></div></section>
 <section><h2>環境參數</h2><div id="env"></div>
 <label><input type="checkbox" id="home" checked> 家中有人</label></section>
@@ -49,12 +74,12 @@ input[type=number],select{min-height:36px}details label{line-height:3}
 <small>功率越低越省電。數值為簡化模型的估算。</small></section>
 </main><script>
 const $=id=>document.getElementById(id);
-const P=[['t','室內溫度','°C',10,38,29],['h','室內濕度','%',20,95,72],['out','室外溫度','°C',10,40,32],['el','太陽高度角','°',0,90,35],['az','太陽方位（0 為正對窗）','°',-180,180,20],['lim','體感溫度上限','°C',23,30,27],['min','體感溫度下限','°C',15,22,20]];
+const P=[['t','🌡️ 室內溫度','°C',10,38,29],['h','💧 室內濕度','%',20,95,72],['out','🌳 室外溫度','°C',10,40,32],['el','☀️ 太陽高度角','°',0,90,35],['az','🧭 太陽方位（0 為正對窗）','°',-180,180,20],['lim','🔺 體感溫度上限','°C',23,30,27],['min','🔻 體感溫度下限','°C',15,22,20]];
 $('env').innerHTML=P.map(p=>`<label class="p"><span>${p[1]}<small>目前 <b id="v_${p[0]}"></b></small></span><input type="number" id="n_${p[0]}" min="${p[3]}" max="${p[4]}" value="${p[5]}"><input type="range" id="${p[0]}" min="${p[3]}" max="${p[4]}" value="${p[5]}"></label>`).join('');
-const names={ac:'冷氣',fan:'電扇',dh:'除濕機',heat:'暖氣',hum:'加濕器',cir:'循環扇',ceil:'吊扇'},manual={},own=new Set(['ac','fan','dh']);
+const names={ac:'❄️ 冷氣',fan:'🌀 電扇',dh:'💧 除濕機',heat:'🔥 暖氣',hum:'💦 加濕器',cir:'🍃 循環扇',ceil:'💫 吊扇'},manual={},own=new Set(['ac','fan','dh']);
 const label=p=>p.length?p.map(d=>names[d]).join('＋'):'全部關閉';
 const panel=document.createElement('div'),nav=document.createElement('nav'),secs=[...document.querySelectorAll('main>section:not(#view)')];
-panel.append(nav);const order=[[1,'環境'],[0,'我的家電'],[2,'手動控制'],[3,'最佳方案']];
+panel.append(nav);const order=[[1,'🌤️ 環境'],[0,'🔌 家電'],[2,'🎛️ 控制'],[3,'🏆 方案']];
 function tab(n){order.forEach(([i],j)=>{secs[i].hidden=j!==n;nav.children[j].setAttribute('aria-selected',j===n)})}
 order.forEach(([i,t],j)=>{const b=document.createElement('button');b.textContent=t;b.onclick=()=>tab(j);nav.append(b);panel.append(secs[i])});
 document.querySelector('main').append(panel);tab(0);
